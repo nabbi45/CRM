@@ -42,20 +42,13 @@ import Popup from "./Popup";
 import EditBooking from "./EditBooking";
 import DeductionManager from "./DeductionManager";
 import { enqueueSnackbar } from "notistack";
-const ACCENT = "#ff3b1f";
+const ACCENT = "#c94331";
 const TERM_KEYS = Array.from({ length: 10 }, (_, index) => `term_${index + 1}`);
-const ACCENT_DARK = "#e03118";
-const ACCENT_LIGHT = "rgba(255,59,31,0.14)";
+const ACCENT_DARK = "#a93425";
+const ACCENT_LIGHT = "rgba(201,67,49,0.12)";
 
 const statCardThemes = [
-  { bg: "linear-gradient(180deg, #fff7f2 0%, #ffffff 100%)", iconBg: "rgba(255,104,47,0.14)", iconColor: "#ff5722" },
-  { bg: "linear-gradient(180deg, #f6fbff 0%, #ffffff 100%)", iconBg: "rgba(59,130,246,0.14)", iconColor: "#2563eb" },
-  { bg: "linear-gradient(180deg, #faf7ff 0%, #ffffff 100%)", iconBg: "rgba(124,58,237,0.14)", iconColor: "#7c3aed" },
-  { bg: "linear-gradient(180deg, #fffaf2 0%, #ffffff 100%)", iconBg: "rgba(245,158,11,0.16)", iconColor: "#d97706" },
-  { bg: "linear-gradient(180deg, #f3fcf8 0%, #ffffff 100%)", iconBg: "rgba(16,185,129,0.14)", iconColor: "#059669" },
-  { bg: "linear-gradient(180deg, #fff6fb 0%, #ffffff 100%)", iconBg: "rgba(236,72,153,0.14)", iconColor: "#db2777" },
-  { bg: "linear-gradient(180deg, #f4fbff 0%, #ffffff 100%)", iconBg: "rgba(6,182,212,0.14)", iconColor: "#0891b2" },
-  { bg: "linear-gradient(180deg, #fff8f0 0%, #ffffff 100%)", iconBg: "rgba(234,88,12,0.14)", iconColor: "#ea580c" },
+  { iconBg: "rgba(201,67,49,0.12)", iconColor: ACCENT_DARK },
 ];
 
 const formatCurrency = (value) =>
@@ -199,19 +192,11 @@ const DashboardContent = () => {
           {
             label: "Revenue",
             data: monthlyRevData.values,
-            backgroundColor: (context) => {
-              const { chart } = context;
-              const { ctx: chartCtx, chartArea } = chart;
-              if (!chartArea) return "rgba(255,132,53,0.92)";
-              const gradient = chartCtx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-              gradient.addColorStop(0, "rgba(255,205,158,1)");
-              gradient.addColorStop(1, "rgba(255,120,36,1)");
-              return gradient;
-            },
-            hoverBackgroundColor: "rgba(255,120,36,0.92)",
+            backgroundColor: ACCENT,
+            hoverBackgroundColor: ACCENT_DARK,
             borderSkipped: false,
             borderWidth: 0,
-            borderRadius: 10,
+            borderRadius: 6,
             barPercentage: 0.42,
             categoryPercentage: 0.58,
             maxBarThickness: 30,
@@ -316,8 +301,10 @@ const DashboardContent = () => {
     const ctx = revenueChartRef.current.getContext("2d");
     if (revenueChartInstance.current) revenueChartInstance.current.destroy();
 
-    const palette = ["#ff3b1f", "#f97316", "#eab308", "#22c55e", "#06b6d4", "#6366f1"];
     const isDark = theme.palette.mode === "dark";
+    const palette = isDark
+      ? [ACCENT, "#77777d", "#626268", "#4d4d52", "#3a3a3e", "#2b2b2e"]
+      : [ACCENT, "#9a9aa0", "#b4b4ba", "#cdced2", "#dedee1", "#ececee"];
 
     revenueChartInstance.current = new Chart(ctx, {
       type: "bar",
@@ -328,7 +315,7 @@ const DashboardContent = () => {
             label: "Bookings",
             data: serviceRevenueData.values,
             backgroundColor: serviceRevenueData.labels.map((_, idx) => palette[idx % palette.length]),
-            borderRadius: 8,
+            borderRadius: 6,
             borderWidth: 0,
           },
         ],
@@ -531,19 +518,19 @@ const DashboardContent = () => {
   const compactLeaderboardEntries = leaderboard.slice(1, 5);
   const previewDeductionRows = deductionRows.slice(0, 8);
   const medals = ["1", "2", "3"];
-  const sectionSpacing = { xs: 1.5, sm: 2.25, md: 2.75 };
+  const sectionSpacing = { xs: 2, sm: 3, md: 3 };
   const pageShellSx = {
     width: { xs: "92%", sm: "100%" },
-    maxWidth: { xl: 1680 },
+    maxWidth: { xl: 1600 },
     mx: "auto",
     overflowX: "clip",
   };
   const cardSurfaceSx = {
-    borderRadius: "8px",
+    borderRadius: "14px",
     border: "1px solid",
     borderColor: "divider",
     backgroundColor: theme.palette.background.paper,
-    boxShadow: theme.palette.mode === "light" ? "0 14px 34px rgba(15,23,42,0.07)" : "0 10px 24px rgba(2,6,23,0.26)",
+    boxShadow: theme.palette.mode === "light" ? "0 1px 2px rgba(27,27,29,0.04)" : "none",
   };
 
   if (loading) {
@@ -578,7 +565,7 @@ const DashboardContent = () => {
               flexWrap: "wrap",
             }}
           >
-            <Typography variant="h5" sx={{ fontWeight: 700 }}>
+            <Typography variant="h5" sx={{ fontWeight: 500 }}>
               Dashboard
             </Typography>
           </Box>
@@ -639,13 +626,9 @@ const DashboardContent = () => {
         <Grid container spacing={{ xs: 1, sm: 1.5, md: 1.75 }} sx={{ mt: sectionSpacing, overflowX: "hidden" }}>
           {statCards.map((card, index) => {
             const palette = statCardThemes[index % statCardThemes.length];
-            const tileTitleColor = theme.palette.mode === "dark" ? "#cbd5e1" : "#64748b";
-            const tileValueColor = theme.palette.mode === "dark" ? "#f8fafc" : "#0f172a";
-            const tileSubColor = "#94a3b8";
-            const tileBorderColor = theme.palette.mode === "dark" ? "rgba(148,163,184,0.18)" : `${palette.iconColor}26`;
-            const tileShadow = theme.palette.mode === "dark"
-              ? "0 16px 32px rgba(2,6,23,0.28)"
-              : `0 16px 30px ${palette.iconColor}12`;
+            const tileTitleColor = theme.palette.text.secondary;
+            const tileValueColor = theme.palette.text.primary;
+            const tileSubColor = theme.palette.mode === "dark" ? "#85858b" : "#737378";
             return (
               <Grid item xs={6} md={3} key={card.label} sx={{ minWidth: 0 }}>
                 <Card
@@ -655,29 +638,14 @@ const DashboardContent = () => {
                     width: "100%",
                     minHeight: { xs: 74, sm: 138, md: 132 },
                     aspectRatio: { xs: "1.55 / 1", sm: "1.18 / 1", md: "auto" },
-                    background: theme.palette.mode === "dark"
-                      ? "linear-gradient(180deg, rgba(30,41,59,0.96) 0%, rgba(15,23,42,0.98) 100%)"
-                      : palette.bg,
+                    backgroundColor: theme.palette.background.paper,
                     overflow: "hidden",
                     position: "relative",
-                    borderColor: tileBorderColor,
-                    boxShadow: tileShadow,
-                    "&::after": {
-                      content: '""',
-                      position: "absolute",
-                      inset: 0,
-                      background: theme.palette.mode === "dark"
-                        ? "linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 42%)"
-                        : "linear-gradient(180deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0) 38%)",
-                      pointerEvents: "none",
-                    },
                     cursor: card.detailType ? "pointer" : "default",
-                    transition: "transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease",
+                    transition: "background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1)",
                     "&:hover": {
-                      transform: "translateY(-2px)",
-                      boxShadow: theme.palette.mode === "dark"
-                        ? "0 18px 34px rgba(2,6,23,0.34)"
-                        : `0 18px 34px ${palette.iconColor}18`,
+                      backgroundColor: theme.palette.mode === "dark" ? "#232325" : "#f8f8f8",
+                      borderColor: theme.palette.mode === "dark" ? "rgba(237,237,237,0.16)" : "rgba(27,27,29,0.16)",
                     },
                   }}
                   onClick={() => {
@@ -702,11 +670,10 @@ const DashboardContent = () => {
                           variant="caption"
                           sx={{
                             color: tileTitleColor,
-                            fontSize: { xs: "0.5rem", sm: "0.72rem" },
-                            fontWeight: 700,
+                            fontSize: { xs: "0.68rem", sm: "0.75rem" },
+                            fontWeight: 500,
                             display: "block",
                             mb: 0.18,
-                            textTransform: "uppercase",
                             lineHeight: 1.15,
                           }}
                         >
@@ -715,7 +682,7 @@ const DashboardContent = () => {
                         <Typography
                           sx={{
                             color: tileValueColor,
-                            fontWeight: 800,
+                            fontWeight: 600,
                             fontSize: { xs: "0.82rem", sm: "1.18rem", md: "1.2rem" },
                             lineHeight: 1.1,
                             wordBreak: "break-word",
@@ -728,7 +695,7 @@ const DashboardContent = () => {
                           variant="caption"
                           sx={{
                             color: tileSubColor,
-                            fontSize: { xs: "0.45rem", sm: "0.68rem" },
+                            fontSize: { xs: "0.62rem", sm: "0.72rem" },
                             mt: 0.12,
                             lineHeight: 1.12,
                             display: "-webkit-box",
@@ -745,13 +712,11 @@ const DashboardContent = () => {
                         sx={{
                           width: { xs: 24, sm: 34 },
                           height: { xs: 24, sm: 34 },
-                          bgcolor: theme.palette.mode === "dark" ? "rgba(255,255,255,0.08)" : palette.iconBg,
-                          color: palette.iconColor,
+                          bgcolor: palette.iconBg,
+                          color: theme.palette.mode === "dark" ? "#f3a092" : palette.iconColor,
                           borderRadius: "8px",
                           flexShrink: 0,
-                          boxShadow: theme.palette.mode === "dark"
-                            ? "inset 0 0 0 1px rgba(148,163,184,0.18)"
-                            : "inset 0 0 0 1px rgba(255,255,255,0.24)",
+                          boxShadow: "none",
                         }}
                       >
                         {card.icon}
@@ -780,7 +745,7 @@ const DashboardContent = () => {
                       sx={{
                         ml: "auto",
                         bgcolor: ACCENT_LIGHT,
-                        color: ACCENT_DARK,
+                        color: theme.palette.mode === "dark" ? "#f3a092" : ACCENT_DARK,
                         borderRadius: "8px",
                         fontWeight: 700,
                       }}
@@ -792,10 +757,8 @@ const DashboardContent = () => {
                         sx={{
                           p: { xs: 1.1, sm: 1.5 },
                           borderRadius: "8px",
-                        border: "1px solid rgba(255,59,31,0.16)",
-                        background: theme.palette.mode === "dark"
-                          ? "linear-gradient(180deg, rgba(255,59,31,0.10) 0%, rgba(255,255,255,0.02) 100%)"
-                          : "linear-gradient(180deg, rgba(255,244,237,1) 0%, rgba(255,255,255,1) 100%)",
+                        border: "1px solid rgba(201,67,49,0.18)",
+                        backgroundColor: theme.palette.mode === "dark" ? "rgba(201,67,49,0.10)" : "rgba(201,67,49,0.05)",
                         mb: 1.25,
                       }}
                     >
@@ -805,8 +768,8 @@ const DashboardContent = () => {
                           sx={{
                             width: { xs: 44, sm: 54 },
                             height: { xs: 44, sm: 54 },
-                            bgcolor: "rgba(255,59,31,0.16)",
-                            color: ACCENT_DARK,
+                            bgcolor: "rgba(201,67,49,0.16)",
+                            color: theme.palette.mode === "dark" ? "#f3a092" : ACCENT_DARK,
                             fontWeight: 700,
                           }}
                         >
@@ -852,7 +815,7 @@ const DashboardContent = () => {
                           <Typography variant="caption" color="text.secondary">
                             Revenue
                           </Typography>
-                          <Typography sx={{ fontWeight: 700, mt: 0.25, color: ACCENT_DARK, fontSize: { xs: "0.74rem", sm: "1rem" } }}>
+                          <Typography sx={{ fontWeight: 700, mt: 0.25, color: theme.palette.mode === "dark" ? "#f3a092" : ACCENT_DARK, fontSize: { xs: "0.74rem", sm: "1rem" } }}>
                             {formatCurrency(featuredLeaderboardEntry.revenue)}
                           </Typography>
                         </Grid>
@@ -1001,7 +964,7 @@ const DashboardContent = () => {
                           </Box>
                         </Box>
                         <Box sx={{ display: "flex", flexDirection: "column", alignItems: { xs: "stretch", sm: "flex-end" }, gap: 0.6, width: { xs: "100%", sm: "auto" } }}>
-                          <Typography sx={{ fontWeight: 800, color: ACCENT_DARK, textAlign: { xs: "left", sm: "right" } }}>
+                          <Typography sx={{ fontWeight: 800, color: theme.palette.mode === "dark" ? "#f3a092" : ACCENT_DARK, textAlign: { xs: "left", sm: "right" } }}>
                             {formatCurrency(TERM_KEYS.reduce((sum, termKey) => sum + Number(booking?.[termKey] || 0), 0))}
                           </Typography>
                           <Button size="small" fullWidth={isMobile} onClick={() => handleOpenBooking(booking._id)}>
@@ -1051,7 +1014,7 @@ const DashboardContent = () => {
                         alignItems: "center",
                         p: 1,
                         borderRadius: "8px",
-                        backgroundColor: theme.palette.mode === "dark" ? "rgba(255,255,255,0.03)" : "rgba(124,58,237,0.05)",
+                        backgroundColor: theme.palette.mode === "dark" ? "rgba(255,255,255,0.03)" : "rgba(201,67,49,0.05)",
                       }}
                     >
                       <Box sx={{ minWidth: 0 }}>
@@ -1062,7 +1025,7 @@ const DashboardContent = () => {
                           {row.status ? "Active" : "Inactive"}
                         </Typography>
                       </Box>
-                      <Typography sx={{ fontWeight: 800, color: "#7c3aed" }}>
+                      <Typography sx={{ fontWeight: 800, color: theme.palette.mode === "dark" ? "#f3a092" : ACCENT_DARK }}>
                         {formatCurrency(Math.round(row.deduction))}
                       </Typography>
                     </Box>
@@ -1088,7 +1051,7 @@ const DashboardContent = () => {
               <CardContent sx={{ p: { xs: 1.25, sm: 1.5, md: 1.75 } }}>
                 <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 1.25, gap: 1, flexWrap: "wrap" }}>
                   <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <LocalOfferOutlinedIcon sx={{ color: "#3b82f6" }} />
+                    <LocalOfferOutlinedIcon sx={{ color: ACCENT }} />
                     <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
                       Most Sold Services
                     </Typography>
@@ -1096,7 +1059,7 @@ const DashboardContent = () => {
                   <Chip
                     size="small"
                     label={`${mostSoldService.name} · ${mostSoldService.count}`}
-                    sx={{ bgcolor: "rgba(59,130,246,0.12)", color: "#1d4ed8", borderRadius: "8px", fontWeight: 700 }}
+                    sx={{ bgcolor: ACCENT_LIGHT, color: theme.palette.mode === "dark" ? "#f3a092" : ACCENT_DARK, borderRadius: "8px", fontWeight: 700 }}
                   />
                 </Box>
 
@@ -1267,7 +1230,7 @@ const DashboardContent = () => {
                           }}
                         />
                       </TableCell>
-                      <TableCell align="right" sx={{ fontWeight: 700, color: "#7c3aed" }}>
+                      <TableCell align="right" sx={{ fontWeight: 700, color: theme.palette.mode === "dark" ? "#f3a092" : ACCENT_DARK }}>
                         {formatCurrency(Math.round(row.deduction))}
                       </TableCell>
                     </TableRow>

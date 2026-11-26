@@ -295,7 +295,7 @@ const LoginSignup = ({ onLoginSuccess }) => {
           minHeight: "100vh",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: theme.palette.mode === "light" ? "#f5f5f0" : "#0a0a0a",
+          backgroundColor: "background.default",
           padding: 2,
           gap: 3,
         }}
@@ -315,8 +315,8 @@ const LoginSignup = ({ onLoginSuccess }) => {
             <Typography 
               variant="h2" 
               sx={{ 
-                fontWeight: 900, 
-                color: theme.palette.mode === "light" ? "#111827" : "#ffffff",
+                fontWeight: 500,
+                color: "text.primary",
                 lineHeight: 1.2,
                 mb: 2,
                 fontSize: { xs: '3rem', lg: '3.5rem' }
@@ -325,7 +325,7 @@ const LoginSignup = ({ onLoginSuccess }) => {
               Innovation starts with <br />
               <TypewriterText words={["creativity.", "passion.", "excellence.", "growth."]} />
             </Typography>
-            <Typography variant="h6" sx={{ color: theme.palette.mode === "light" ? "#4b5563" : "#9ca3af", fontWeight: 400, mt: 2, maxWidth: 400 }}>
+            <Typography variant="h6" sx={{ color: "text.secondary", fontWeight: 400, mt: 2, maxWidth: 400 }}>
               Join us to transform your business operations and elevate your workflow exactly how you need it.
             </Typography>
           </Box>
@@ -335,10 +335,11 @@ const LoginSignup = ({ onLoginSuccess }) => {
           sx={{
             width: "100%",
             maxWidth: 440,
-            backgroundColor: theme.palette.mode === "light" ? "#ffffff" : "#111111",
-            borderRadius: 4,
-            boxShadow: theme.palette.mode === "light" ? "0 12px 40px rgba(0,0,0,0.06)" : "0 12px 40px rgba(0,0,0,0.5)",
-            border: theme.palette.mode === "light" ? "1px solid rgba(0,0,0,0.05)" : "1px solid rgba(255,255,255,0.05)",
+            backgroundColor: "background.paper",
+            borderRadius: 2,
+            boxShadow: theme.palette.mode === "light" ? "0 1px 2px rgba(27,27,29,0.04)" : "none",
+            border: "1px solid",
+            borderColor: "divider",
             p: { xs: 3, md: 5 },
           }}
         >
@@ -353,7 +354,7 @@ const LoginSignup = ({ onLoginSuccess }) => {
             </IconButton>
           </Box>
 
-          <Typography variant="h4" sx={{ fontWeight: 800, mb: 1, letterSpacing: "-0.02em" }}>
+          <Typography variant="h4" sx={{ fontWeight: 500, mb: 1, letterSpacing: "-0.02em" }}>
             Sign in
           </Typography>
           <Typography variant="body2" sx={{ color: "text.secondary", mb: 4 }}>
@@ -399,7 +400,7 @@ const LoginSignup = ({ onLoginSuccess }) => {
               fullWidth
               variant="contained"
               size="large"
-              sx={{ mt: 4, py: 1.5, fontSize: "1rem", borderRadius: 3 }}
+              sx={{ mt: 4, py: 1.5, fontSize: "1rem", borderRadius: 1.25 }}
               disabled={loading}
             >
               {loading ? "Signing in..." : "Continue"}

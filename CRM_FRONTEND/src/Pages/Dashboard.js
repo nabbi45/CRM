@@ -219,12 +219,12 @@ const Dashboard = () => {
             alignItems: 'center',
             pl: 6,
             pr: 7,
-            backgroundColor: theme.palette.mode === 'dark' ? 'rgba(2,6,23,0.88)' : 'rgba(255,255,255,0.92)',
-            backdropFilter: 'blur(14px)',
-            borderBottom: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.06)'}`,
+            backgroundColor: 'background.paper',
+            borderBottom: '1px solid',
+            borderColor: 'divider',
           }}
         >
-          <Typography variant="subtitle1" sx={{ fontWeight: 800, lineHeight: 1 }}>
+          <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1 }}>
             {mobilePageTitle}
           </Typography>
         </Box>
@@ -249,7 +249,7 @@ const Dashboard = () => {
         component="main"
         sx={{
           flexGrow: 1,
-          marginLeft: isTabletOrBelow ? 0 : '250px',
+          marginLeft: isTabletOrBelow ? 0 : '256px',
           transition: theme.transitions.create('margin', {
             easing: theme.transitions.easing.sharp,
             duration: theme.transitions.duration.leavingScreen,

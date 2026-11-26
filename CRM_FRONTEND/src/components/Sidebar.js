@@ -46,10 +46,10 @@ import { canAccessFeature } from '../utils/featureAccess';
 import UserEditModal from './UserEditModal';
 
 /* ──────────────────── colour tokens ──────────────────── */
-const SIDEBAR_HEADER = '#0b1120';
-const TEXT_DIM = '#94a3b8';
-const TEXT_BRIGHT = '#f1f5f9';
-const ACCENT = '#ff3b1f';
+const SIDEBAR_HEADER = '#0f0f10';
+const TEXT_DIM = '#85858b';
+const TEXT_BRIGHT = '#ededed';
+const ACCENT = '#c94331';
 
 const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -220,14 +220,13 @@ const Sidebar = () => {
   }, [userSession, unreads]);
 
   const drawerPaperSx = {
-    width: 250,
+    width: 256,
     boxSizing: 'border-box',
-    backgroundColor: theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.65)' : 'rgba(15, 23, 42, 0.65)',
-    backdropFilter: 'blur(16px)',
-    borderRight: theme.palette.mode === 'light' ? '1px solid rgba(0,0,0,0.05)' : '1px solid rgba(255,255,255,0.05)',
-    color: theme.palette.mode === 'light' ? '#0f172a' : '#e2e8f0',
-    boxShadow: theme.palette.mode === 'light' ? '0 12px 40px rgba(0,0,0,0.04)' : '0 12px 40px rgba(0,0,0,0.3)',
-    transition: 'all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)',
+    backgroundColor: theme.palette.mode === 'light' ? '#ffffff' : '#0f0f10',
+    borderRight: theme.palette.mode === 'light' ? '1px solid rgba(27,27,29,0.08)' : '1px solid rgba(237,237,237,0.09)',
+    color: theme.palette.mode === 'light' ? '#1b1b1d' : '#ededed',
+    boxShadow: 'none',
+    transition: 'background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1)',
   };
 
   return (
@@ -302,9 +301,9 @@ const SidebarContent = ({ onLogout, toggleDrawer, menuItems, userSession, compan
   const initials = (userSession?.name || 'U').charAt(0).toUpperCase();
 
   const isLight = theme.palette.mode === 'light';
-  const navTextColor = isLight ? '#475569' : '#cbd5e1';
-  const navHoverBg = isLight ? 'rgba(255,59,31,0.11)' : 'rgba(255,90,31,0.18)';
-  const activeTabBg = 'linear-gradient(120deg, #ff3b1f 0%, #ff5a1f 100%)';
+  const navTextColor = isLight ? '#5f5f65' : '#a1a1a6';
+  const navHoverBg = isLight ? 'rgba(201,67,49,0.08)' : 'rgba(240,236,230,0.08)';
+  const activeTabBg = isLight ? 'rgba(201,67,49,0.10)' : '#232325';
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
@@ -317,8 +316,8 @@ const SidebarContent = ({ onLogout, toggleDrawer, menuItems, userSession, compan
           pt: 3,
           pb: 2,
           px: 2,
-          backgroundColor: isLight ? '#f8fafc' : SIDEBAR_HEADER,
-          borderBottom: isLight ? '1px solid rgba(0,0,0,0.06)' : 'none',
+          backgroundColor: isLight ? '#ffffff' : SIDEBAR_HEADER,
+          borderBottom: isLight ? '1px solid rgba(27,27,29,0.08)' : '1px solid rgba(237,237,237,0.09)',
         }}
       >
         {companyLogo ? <img
@@ -330,9 +329,8 @@ const SidebarContent = ({ onLogout, toggleDrawer, menuItems, userSession, compan
           variant="caption"
           sx={{
             color: isLight ? '#64748b' : TEXT_DIM,
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
-            fontSize: '0.65rem',
+            letterSpacing: '0.01em',
+            fontSize: '0.75rem',
             mb: 1.5,
           }}
         >
@@ -359,10 +357,9 @@ const SidebarContent = ({ onLogout, toggleDrawer, menuItems, userSession, compan
             <Typography
               variant="subtitle2"
               sx={{
-                color: isLight ? '#0f172a' : TEXT_BRIGHT,
-                fontWeight: 700,
+                color: isLight ? '#1b1b1d' : TEXT_BRIGHT,
+                fontWeight: 600,
                 fontSize: '0.85rem',
-                textTransform: 'uppercase',
                 lineHeight: 1.2,
               }}
             >
@@ -375,10 +372,10 @@ const SidebarContent = ({ onLogout, toggleDrawer, menuItems, userSession, compan
         </Box>
       </Box>
 
-      <Divider sx={{ borderColor: 'rgba(148,163,184,0.1)', mt: 1 }} />
+      <Divider sx={{ borderColor: 'divider', mt: 1 }} />
 
       {/* ── Navigation Items ── */}
-      <List sx={{ flexGrow: 1, minHeight: 0, overflowY: 'auto', pt: 1.5, px: 1 }}>
+      <List sx={{ flexGrow: 1, minHeight: 0, overflowY: 'auto', pt: 1.5, px: 1.25 }}>
         {menuItems.map((item) => (
           <NavLink
             to={item.path}
@@ -392,54 +389,32 @@ const SidebarContent = ({ onLogout, toggleDrawer, menuItems, userSession, compan
             {({ isActive }) => (
               <ListItem
                 sx={{
+                  minHeight: 36,
                   mb: 0.5,
-                  borderRadius: 2,
-                  py: 0.9,
-                  px: 1.5,
-                  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                  color: isActive ? '#ffffff' : navTextColor,
-                  background: isActive ? activeTabBg : 'transparent',
-                  borderLeft: isActive ? `3px solid ${item.color}` : '3px solid transparent',
-                  boxShadow: isActive ? `0 8px 20px ${item.color}40` : 'none',
-                  transform: isActive ? 'translateX(4px)' : 'translateX(0)',
+                  borderRadius: 1.25,
+                  py: 0.5,
+                  px: 1.25,
+                  transition: 'background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  color: isActive ? (isLight ? ACCENT : '#f0ece6') : navTextColor,
+                  backgroundColor: isActive ? activeTabBg : 'transparent',
+                  borderLeft: isActive ? `2px solid ${ACCENT}` : '2px solid transparent',
                   position: 'relative',
-                  overflow: 'hidden',
-                  '&::before': {
-                    content: '""',
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    background: `linear-gradient(135deg, ${item.color}20 0%, transparent 50%)`,
-                    opacity: isActive ? 0 : 0,
-                    transition: 'opacity 0.3s ease',
-                  },
                   '&:hover': {
-                    background: isActive ? activeTabBg : `${item.color}15`,
-                    color: isActive ? '#ffffff' : item.color,
-                    transform: 'translateX(6px)',
-                    '&::before': {
-                      opacity: 0.3,
-                    },
+                    backgroundColor: isActive ? activeTabBg : navHoverBg,
+                    color: isActive ? (isLight ? ACCENT : '#f0ece6') : (isLight ? '#1b1b1d' : '#ededed'),
                   },
                   '&:active': {
-                    transform: 'scale(0.98) translateX(4px)',
-                    transition: 'transform 0.1s ease',
+                    transform: 'scale(0.98)',
                   },
                 }}
               >
                 <ListItemIcon
                   sx={{
-                    color: isActive ? '#ffffff' : item.color,
-                    minWidth: 40,
-                    transition: 'all 0.3s ease',
-                    transform: isActive ? 'scale(1.1)' : 'scale(1)',
+                    color: isActive ? (isLight ? ACCENT : '#f0ece6') : (isLight ? '#737378' : '#85858b'),
+                    minWidth: 32,
                     '& .MuiSvgIcon-root': { 
-                      fontSize: '1.25rem',
-                      transition: 'all 0.3s ease',
+                      fontSize: '1.125rem',
                     },
-                    filter: isActive ? 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))' : 'none',
                   }}
                 >
                   {item.icon}
@@ -449,7 +424,6 @@ const SidebarContent = ({ onLogout, toggleDrawer, menuItems, userSession, compan
                   primaryTypographyProps={{
                     fontSize: '0.85rem',
                     fontWeight: isActive ? 600 : 500,
-                    transition: 'all 0.3s ease',
                   }}
                 />
               </ListItem>
@@ -458,7 +432,7 @@ const SidebarContent = ({ onLogout, toggleDrawer, menuItems, userSession, compan
         ))}
       </List>
 
-      <Divider sx={{ borderColor: 'rgba(148,163,184,0.1)', mx: 2 }} />
+      <Divider sx={{ borderColor: 'divider', mx: 2 }} />
 
       {/* ── Bottom Actions ── */}
       <Box
